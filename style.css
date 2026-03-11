@@ -1,0 +1,290 @@
+/* VARIABEL WARNA */
+:root {
+    --bg-color: #050a18;
+    --main-blue: #102a61;
+    --accent-gold: #f1c40f;
+    --text-color: #ecf0f1;
+    --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8;
+    /* EFEK BINTANG */
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px);
+    background-size: 550px 550px, 350px 350px;
+    background-attachment: fixed;
+}
+
+nav {
+    background-color: rgba(5, 10, 24, 0.9);
+    padding: 15px;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover { color: var(--accent-gold); }
+
+.container {
+    max-width: 800px;
+    margin: 100px auto 40px auto;
+    padding: 20px;
+}
+
+header { text-align: center; padding: 40px 0; }
+header h1 { color: var(--accent-gold); font-size: 2.5rem; text-shadow: 0 0 10px var(--accent-gold); }
+.subtitle { font-size: 0.9rem; opacity: 0.7; }
+
+section {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+h2 { color: var(--accent-gold); border-bottom: 2px solid var(--accent-gold); }
+
+.activity-list { list-style: none; padding: 0; }
+.activity-list li { 
+    background: rgba(255,255,255,0.03); 
+    padding: 12px; 
+    margin: 8px 0; 
+    border-radius: 8px; 
+    transition: 0.3s;
+}
+.activity-list li:hover { transform: scale(1.02); background: rgba(255,255,255,0.07); }
+
+.calendar-box {
+    text-align: center;
+    border: 1px solid var(--accent-gold);
+    padding: 20px;
+    border-radius: 10px;
+}
+.dates { font-size: 1.8rem; color: var(--accent-gold); font-weight: bold; }
+
+footer { text-align: center; padding: 30px; font-size: 0.8rem; opacity: 0.5; }
+
+/* STYLING UNTUK CHECKLIST INTERAKTIF */
+.checklist-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none;
+    transition: 0.3s;
+}
+
+/* Sembunyikan checkbox asli bawaan browser */
+.check-item input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Buat kotak centang kustom */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--accent-gold);
+    border-radius: 5px;
+}
+
+/* Saat kursor diarahkan (hover) */
+.check-item:hover input ~ .checkmark {
+    background-color: rgba(241, 196, 15, 0.2);
+}
+
+/* Saat checkbox dicentang */
+.check-item input:checked ~ .checkmark {
+    background-color: var(--accent-gold);
+}
+
+/* Garis centang (putih) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Tampilkan garis centang saat dicentang */
+.check-item input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Bentuk garis centangnya */
+.check-item .checkmark:after {
+    left: 8px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid #050a18;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Efek teks kalau sudah dicentang (coret teks & pudar) */
+.check-item input:checked ~ .check-item {
+    color: rgba(236, 240, 241, 0.5);
+}
+
+/* Update bagian terakhir CSS kamu agar menargetkan pembungkus doa */
+.check-item input:checked ~ .content-doa {
+    color: rgba(236, 240, 241, 0.4);
+    transition: 0.3s;
+}
+
+/* Tambahan dikit biar teks Arab tetap rapi (rata kanan) */
+.content-doa p {
+    text-align: right;
+    font-family: 'Arial', sans-serif; /* Atau font Arab pilihanmu */
+}
+
+/* CONTAINER UTAMA */
+.special-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* ITEM LIST (DETAILS) */
+.special-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(241, 196, 15, 0.3); /* Warna emas transparan */
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* HEADER (SUMMARY) */
+.special-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Agar teks & panah berjauhan */
+    outline: none;
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* Hilangkan tanda panah bawaan browser */
+.special-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* ICON & TEKS */
+.special-item .icon {
+    color: #f1c40f; /* Warna emas */
+    margin-right: 10px;
+}
+
+/* PANAH KUSTOM */
+.special-item .arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+    color: #f1c40f;
+}
+
+/* EFEK SAAT DIBUKA (OPEN) */
+.special-item[open] {
+    background: rgba(241, 196, 15, 0.1);
+    border-color: #f1c40f;
+}
+
+.special-item[open] .arrow {
+    transform: rotate(180deg); /* Panah berputar saat klik */
+}
+
+/* ISI PENJELASAN */
+.details-content {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(241, 196, 15, 0.3);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ecf0f1;
+    animation: slideDown 0.4s ease-out;
+}
+
+/* ANIMASI MUNCUL */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* STYLING UNTUK PENUTUP & SUPPORT */
+.btn-like {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #e74c3c;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-like:hover {
+    background: #e74c3c;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+}
+
+.support-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--accent-gold);
+    margin-top: 40px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 10px;
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--accent-gold);
+    padding: 5px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--accent-gold);
+    color: #050a18;
+}
